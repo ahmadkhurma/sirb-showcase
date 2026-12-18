@@ -65,7 +65,7 @@ function go(ch,st,notice){
  $('chapter-label').textContent=chapter.label;$('chapter-title').textContent=chapter.title;$('chapter-copy').textContent=chapter.copy;
  $('step-index').textContent=String(s+1).padStart(2,'0')+' / '+String(chapter.steps.length).padStart(2,'0');
  $('step-title').textContent=memberHome?'Group member view':title;$('step-copy').textContent=description;$('prompt').textContent=notice||prompt;
- $('screen-label').textContent=['countdown','sent','active','ended'].includes(mode)?'Original Figma screen · simulated alert':file==='verify'?'Figma design · example number omitted':markers[file]||'Figma design';
+ $('screen-label').textContent=['countdown','sent','active','ended'].includes(mode)?'Original Figma screen · simulated alert':file==='verify'?'Figma design · sample verification details':markers[file]||'Figma design';
  el.steps.replaceChildren(...chapter.steps.map((v,i)=>{const b=btn(v[1],()=>{pause();go(c,i);});const n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');n.setAttribute('aria-hidden','true');b.prepend(n);if(i===s)b.setAttribute('aria-current','step');return b;}));
  el.shot.classList.remove('fade');el.shot.src='screens/'+file+'.webp';el.shot.alt='Sirb: '+title;void el.shot.offsetWidth;el.shot.classList.add('fade');
  el.count.hidden=mode!=='countdown';
