@@ -31,7 +31,7 @@ const chapters = [
  ['driving-report','Read the weekly report','A summary provides speed, distance, trip count and driving events.',25,54,'Tap a driving metric to inspect it.'],
  ['driving-insight','Inspect a driving metric','The selected metric gets its own chart rather than crowding the summary.',53,64,'Continue to the date filter.'],
  ['driving-calendar','Filter by date','The calendar narrows the report to the period someone needs to review.',73,89,'Tap Apply to view a trip detail.'],
- ['trip-detail','Read an event in context','The map and playback timeline connect a driving event to a point on the trip. Street and stop labels are masked in this portfolio copy.',50,65,'Continue to notifications.']]},
+ ['trip-detail','Read an event in context','The map and playback timeline connect a driving event to a point on the trip. The trip shown here uses demo data.',50,65,'Continue to notifications.']]},
  {label:'Notifications',title:'Make updates easy to find.',copy:'A dedicated notification center puts group updates in one place and explains what to expect when none have arrived.',steps:[
  ['alerts-inbox','Open the notification center','The original inbox distinguishes urgent notifications from general updates.',12,10,'Use the phone’s Back arrow, or select the empty state in the demo steps.','notification-back'],
  ['alerts-empty','Design the empty state','This view explains what people can expect before notifications arrive.',12,10,'Use the phone’s Back arrow to return to the map.','notification-back']]}
@@ -65,7 +65,7 @@ function go(ch,st,notice){
  $('chapter-label').textContent=chapter.label;$('chapter-title').textContent=chapter.title;$('chapter-copy').textContent=chapter.copy;
  $('step-index').textContent=String(s+1).padStart(2,'0')+' / '+String(chapter.steps.length).padStart(2,'0');
  $('step-title').textContent=memberHome?'Group member view':title;$('step-copy').textContent=description;$('prompt').textContent=notice||prompt;
- $('screen-label').textContent=['countdown','sent','active','ended'].includes(mode)?'Original Figma screen · simulated alert':file==='verify'?'Figma design · example number hidden':markers[file]||'Figma design';
+ $('screen-label').textContent=['countdown','sent','active','ended'].includes(mode)?'Original Figma screen · simulated alert':file==='verify'?'Figma design · example number omitted':markers[file]||'Figma design';
  el.steps.replaceChildren(...chapter.steps.map((v,i)=>{const b=btn(v[1],()=>{pause();go(c,i);});const n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');n.setAttribute('aria-hidden','true');b.prepend(n);if(i===s)b.setAttribute('aria-current','step');return b;}));
  el.shot.classList.remove('fade');el.shot.src='screens/'+file+'.webp';el.shot.alt='Sirb: '+title;void el.shot.offsetWidth;el.shot.classList.add('fade');
  el.count.hidden=mode!=='countdown';
@@ -83,7 +83,7 @@ function renderMapControls(mode){
  const points=mode==='home'?(context!=='family'?[
   ['Notifications',87,10,6,0],...(context==='work'?[['Panic alerts',57,70,4,0]]:[]),['Driving',50,93,5,0]
   ]:[['Switch groups',50,10,0,1],['Notifications',87,10,6,0],['Places',38,93,3,0],['Driving',61,93,5,0]])
-  :mode==='switch'?[['Close group switcher',50,10,0,0],['Switch to My Family',89,20,0,0,'family'],['Preview work group',89,28,0,0,'work']]:[];
+  :mode==='switch'?[['Close group switcher',50,10,0,0],['Switch to My Family',89,20,0,0,'family'],['Preview QMIC member view',89,28,0,0,'work']]:[];
  points.forEach(([label,x,y,ch,st,group],i)=>{
   const b=btn('',()=>{pause();if(group)context=group;go(ch,st);const next=$('map-controls').querySelector('button');(next||el.hotspot).focus({preventScroll:true});});
   b.className='map-point'+(i===0&&label==='Switch groups'?' featured':'');b.setAttribute('aria-label',label);b.title=label;b.style.setProperty('--x',x+'%');b.style.setProperty('--y',y+'%');node.append(b);
